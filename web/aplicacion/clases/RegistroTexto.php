@@ -30,6 +30,6 @@ class RegistroTexto{
 
     public function __toString():string
     {
-       return $this->_cadena . " escrito en " . $this->_fecha->format("d/m/Y H:i:s");
+       return $this->_cadena . " escrito el " . $this->_fecha->format("d/m/Y H:i:s");
     }
 }

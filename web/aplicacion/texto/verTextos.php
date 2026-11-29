@@ -2,7 +2,9 @@
 include_once(dirname(__FILE__) . "/../../cabecera.php");
 //controlador
 
-$textos=[];
+//si ya se ha iniciado una sesion anteriormente, guardamos el valor que tenia
+//el array textos en esa sesion
+$textos = $_SESSION['textos'] ?? [];
 $contenidoTextArea="";
 $barra=[
      [
@@ -25,13 +27,26 @@ if(isset($_POST["registrar"])){
       array_push($textos,new RegistroTexto($nuevoTexto));
    
   }
-  
+  // actualizamos la sesión
+  $_SESSION['textos'] = $textos;
+
   foreach($textos as $lineaTexto){
     $contenidoTextArea.= "\n". $lineaTexto;
   }
   
 }
-//datos basicos
+
+//boton limpiar funcionalidad
+if(isset($_POST["limpiar"])){
+  $textos=[];
+  $_SESSION['textos']=$textos;
+
+}
+if (!$acceso->hayUsuario()) {
+    header("Location: /aplicacion/acceso/login.php");
+    exit;
+}
+
 
 
 

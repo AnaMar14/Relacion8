@@ -54,4 +54,12 @@ if(isset($_COOKIE["fondo"])){
 if(isset($_COOKIE["texto"])){
     $texto=$_COOKIE["texto"];
 }
-//creo todos los objetos que necesita mi aplicación
+
+//inicio de sesion sino esta iniciada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+//creamos aqui los objetos de las clases para acceder para que
+//sean accesibles desde todas las páginas
+$acl = new ACLArray();
+$acceso = new Acceso();

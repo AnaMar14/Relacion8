@@ -67,14 +67,30 @@ function inicioCuerpo(string $cabecera, array $ubicacion=[])
             </header>
             
             <div id="barraLogin">
-                
+                <?php if ($acceso->hayUsuario()): ?>
+                    <span>Usuario: <strong><?= htmlspecialchars($acceso->getNombre()) ?></strong></span>
+                    &nbsp;|&nbsp;
+                    <a href="/aplicacion/acceso/logout.php">Cerrar sesión</a>
+                <?php else: ?>
+                    <span>Usuario no identificado</span>
+                    &nbsp;|&nbsp;
+                    <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
+                <?php endif; ?>
             </div>
             <div id="barraMenu">
-                <ul>
+                  <ul>
                     <li><a href="/index.php">Inicio</a></li>
-                    <li><a href="/aplicacion/relacion8/index.php">Relación 8</a></li>
-                 </ul> 
-                
+                    
+                    <?php if ($acceso->hayUsuario()): ?>
+                        <li><a href="/aplicacion/relacion8/index.php">Relación 8</a></li>
+                        <li><a href="/aplicacion/texto/verTextos.php">Ver Textos</a></li>
+                        <li><a href="/aplicacion/personalizar/index.php">Personalizar (Índice)</a></li>
+                        
+                        <?php if ($acceso->puedePermiso(1)): ?>
+                            <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </ul> 
             </div>
             <div id="barraUbicacion">
                   <?php

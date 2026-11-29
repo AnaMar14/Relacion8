@@ -21,7 +21,11 @@ $barra=[
        "TEXTO"=> "Personalización",   
      ] 
 ];
-//datos basicos
+if (!$acceso->hayUsuario()) {
+    header("Location: /aplicacion/acceso/login.php");
+    exit;
+}
+
 
 
 

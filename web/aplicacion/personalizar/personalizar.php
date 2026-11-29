@@ -32,7 +32,15 @@ $barra=[
        "TEXTO"=> "Personalizar colores",   
      ] 
 ];
-//datos basicos
+if (!$acceso->hayUsuario()) {
+    header("Location: /aplicacion/acceso/login.php");
+    exit;
+}
+
+if (!$acceso->puedePermiso(1)) {
+    paginaError("No tienes permisos suficientes para acceder a esta página.");
+    exit;
+}
 
 
 
