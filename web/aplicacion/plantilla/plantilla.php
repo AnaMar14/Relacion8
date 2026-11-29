@@ -67,29 +67,28 @@ function inicioCuerpo(string $cabecera, array $ubicacion=[])
             </header>
             
             <div id="barraLogin">
-                <?php if ($acceso->hayUsuario()): ?>
+                <?php if ($acceso->hayUsuario()){ ?>
                     <span>Usuario: <strong><?= htmlspecialchars($acceso->getNombre()) ?></strong></span>
                     &nbsp;|&nbsp;
                     <a href="/aplicacion/acceso/logout.php">Cerrar sesión</a>
-                <?php else: ?>
+                <?php }else{ ?>
                     <span>Usuario no identificado</span>
                     &nbsp;|&nbsp;
                     <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
-                <?php endif; ?>
+                <?php } ?>
             </div>
             <div id="barraMenu">
                   <ul>
                     <li><a href="/index.php">Inicio</a></li>
-                    
-                    <?php if ($acceso->hayUsuario()): ?>
-                        <li><a href="/aplicacion/relacion8/index.php">Relación 8</a></li>
+                    <!-- ocultamos los links para acceder al contenido si el usuario no ha entrado iniciando sesion -->
+                    <?php if ($acceso->hayUsuario()){ ?>
                         <li><a href="/aplicacion/texto/verTextos.php">Ver Textos</a></li>
                         <li><a href="/aplicacion/personalizar/index.php">Personalizar (Índice)</a></li>
-                        
-                        <?php if ($acceso->puedePermiso(1)): ?>
+                        <!-- solo mostramos el link de personalizaación de colores si el usuario tiene el permiso 1 -->
+                        <?php if ($acceso->puedePermiso(1)){ ?>
                             <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
-                        <?php endif; ?>
-                    <?php endif; ?>
+                        <?php } ?>
+                    <?php } ?>
                 </ul> 
             </div>
             <div id="barraUbicacion">

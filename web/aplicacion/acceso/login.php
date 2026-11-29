@@ -3,25 +3,36 @@ include_once(dirname(__FILE__) . "/../../cabecera.php");
 //controlador
 
 $error = "";
-
-// 1. Si ya estaba validado, lo mandamos al inicio
+$barra=[
+  [
+    "TEXTO" => "Inicio",
+    "ENLACE" => "/index.php",
+    "ADICIONAL" => ">>"
+  ],
+ 
+  [
+    "TEXTO" => "Inicio sesión",
+    
+  ]
+];
+// si hay un usuario ya validado, lo mandamos al inicio
 if ($acceso->hayUsuario()) {
     header("Location: /index.php");
-    exit;
+    exit; //exit hace que se deje de ejecutar este script
 }
 
-// 2. PROCESAMIENTO: Se ejecuta solo cuando el usuario pulsa "Entrar" (envía el formulario)
+// si el usuario ha enviado el formulario de inicio de sesion
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nick = $_POST["nick"] ?? "";
     $pass = $_POST["contrasena"] ?? "";
 
-    // Comprobamos en la ACL si el nick y contraseña coinciden
+    // comprobamos si el nick y contraseña coinciden
     if ($acl->esValido($nick, $pass)) {
         $codUsuario = $acl->getCodUsuario($nick);
         $nombre = $acl->getNombre($codUsuario);
         $permisos = $acl->getPermisos($codUsuario);
 
-        // Guardamos al usuario en la sesión usando Acceso
+        // guardamos al usuario en la sesión 
         $acceso->registrarUsuario($nick, $nombre, $permisos);
 
         header("Location: /index.php");
@@ -31,20 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$barra=[
-     [
-       "TEXTO"=> "Inicio",
-       "ENLACE" =>"/index.php",
-     ],
-       [ 
-       "TEXTO"=> "Relación 1",   
-       "ENLACE" =>"/aplicacion/relacion1/index.php",
-     ], 
-       [ 
-       "TEXTO"=> "Ejercicio 1",   
-     ] 
-];
-//datos basicos
+
 
 
 
@@ -53,7 +51,7 @@ $barra=[
 inicioCabecera("Mi aplicación");
 cabecera();
 finCabecera();
-inicioCuerpo("EJERCICIO 1");
+inicioCuerpo("INICIO SESIÓN",$barra);
 cuerpo($error);  //llamo a la vista
 finCuerpo();
 // **********************************************************
@@ -74,12 +72,12 @@ function cuerpo($error)
 ?>
     <h2>Iniciar sesión</h2>
 
-<?php if ($error !== ""): ?>
+<?php if ($error !== ""){?>
     <p style="color: red;"><?= $error ?></p>
-<?php endif; ?>
+<?php } ?>
 
-<!-- Este es el formulario cuyos campos "nick" y "contrasena" recoges arriba -->
-<form action="" method="post">
+
+<form method="post">
     <label for="nick">Nick:</label>
     <input type="text" name="nick" id="nick" required>
     <br><br>

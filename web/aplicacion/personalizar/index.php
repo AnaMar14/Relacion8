@@ -14,10 +14,6 @@ $barra=[
        "ENLACE" =>"/index.php",
      ],
        [ 
-       "TEXTO"=> "Relacion 8",   
-       "ENLACE" =>"/aplicacion/relacion8/index.php",
-     ], 
-       [ 
        "TEXTO"=> "Personalización",   
      ] 
 ];

@@ -11,11 +11,7 @@ $barra=[
        "TEXTO"=> "Inicio",
        "ENLACE" =>"/index.php",
      ],
-       [ 
-       "TEXTO"=> "Relación 8",   
-       "ENLACE" =>"/aplicacion/relacion8/index.php",
-     ], 
-       [ 
+      [ 
        "TEXTO"=> "Ver textos",   
      ] 
 ];
