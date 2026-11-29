@@ -46,7 +46,7 @@ function cabecera()
 }
 
 //vista
-function cuerpo($visitas)
+function cuerpo(int $visitas)
 {
 ?>
 <h3>Veces accedidas a la página: <?= $visitas ?></h3>

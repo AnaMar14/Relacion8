@@ -67,7 +67,7 @@ function cabecera()
 }
 
 //vista
-function cuerpo($contenidoTextArea)
+function cuerpo(string $contenidoTextArea)
 {
 ?>
   <br>

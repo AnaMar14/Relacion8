@@ -2,11 +2,13 @@
 
 class Acceso{
 
+    //variables
     private bool $_validado;
     private string $_nick;
     private string $_nombre;
     private array $_permisos;
 
+    //constructor
     public function __construct()
     {
         //inicializamos por defecto

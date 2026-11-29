@@ -67,7 +67,7 @@ function cabecera()
 }
 
 //vista
-function cuerpo($error)
+function cuerpo(string $error)
 {
 ?>
     <h2>Iniciar sesión</h2>
